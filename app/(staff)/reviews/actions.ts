@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { createSupabaseAdminClient } from "@/lib/auth/supabase-admin";
 import { getCurrentStaffContext } from "@/lib/auth/session";
 import { hasPermission } from "@/lib/permissions/checks";
@@ -54,6 +54,7 @@ export async function saveReviewAction(
   revalidatePath("/reviews");
   revalidatePath("/");
   revalidatePath("/reviews-manager");
+  revalidateTag("public-reviews", "max");
   return { status: "success", message: value.id ? "Review updated." : "Review added." };
 }
 
@@ -79,4 +80,5 @@ export async function archiveReviewAction(formData: FormData) {
   revalidatePath("/reviews");
   revalidatePath("/");
   revalidatePath("/reviews-manager");
+  revalidateTag("public-reviews", "max");
 }

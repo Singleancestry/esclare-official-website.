@@ -1,5 +1,3 @@
-import Script from "next/script";
-
 export function JsonLd({ schema }: { schema: unknown }) {
   const json = JSON.stringify(schema).replaceAll("<", "\\u003c");
   let hash = 0;
@@ -8,10 +6,9 @@ export function JsonLd({ schema }: { schema: unknown }) {
   }
 
   return (
-    <Script
+    <script
       id={`json-ld-${Math.abs(hash)}`}
       type="application/ld+json"
-      strategy="afterInteractive"
       dangerouslySetInnerHTML={{ __html: json }}
     />
   );

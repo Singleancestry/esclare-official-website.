@@ -135,6 +135,17 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/",
+        headers: [
+          { key: "Vary", value: "Accept" },
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="describedby"; type="text/plain", </home.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+          },
+        ],
+      },
       ...privatePageRoutes.map((source) => ({
         source,
         headers: noStorePageHeaders,

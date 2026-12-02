@@ -14,12 +14,19 @@ import {
   nagaClinicGallery,
 } from "@/lib/clinic/media";
 
+// Next.js currently overwrites custom Vary on page responses. Keep negotiated
+// homepage HTML out of shared caches so a cached HTML variant cannot mask Markdown.
+// Images, videos, CSS, JS and the other marketing pages retain their static caches.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Aesthetic Clinic in Naga City & Daet",
   description:
     "Explore facial, Pico laser, 4D diode hair removal, HIFU, acne-scar, skin-rejuvenation and doctor-led aesthetic treatments at ESCLARE in Naga City and Daet.",
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
+    images: [{ url: "/og-esclare.jpg", width: 1200, height: 630, alt: BUSINESS_NAME }],
     siteName: BUSINESS_NAME,
     title: `Aesthetic Clinic in Naga City & Daet | ${BUSINESS_NAME}`,
     description:
