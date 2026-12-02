@@ -5,12 +5,13 @@ import { FloatingMessenger } from "@/components/public/floating-messenger";
 import { JsonLd } from "@/components/public/json-ld";
 import { organizationSchema } from "@/lib/seo/organization-schema";
 import { PrivacyConsentManager } from "@/components/public/privacy-consent";
+import { PublicAgentTools } from "@/components/public/agent-tools";
 
 export default function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <BranchProvider>
       <div className="public-site">
-        <PrivacyConsentManager />
+        <PublicAgentTools />
         <nav aria-label="Skip links">
           <a href="#main-content" className="skip-link">
             Skip to content
@@ -22,6 +23,7 @@ export default function PublicLayout({ children }: Readonly<{ children: React.Re
         </div>
         <SiteFooter />
         <FloatingMessenger />
+        <PrivacyConsentManager />
         <JsonLd schema={organizationSchema} />
       </div>
     </BranchProvider>

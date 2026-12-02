@@ -3,9 +3,16 @@ import type { Route } from "next";
 import { ArrowRight } from "lucide-react";
 import { ReviewCard } from "./review-card";
 import { getPublishedReviews } from "@/lib/reviews/data";
+import { unstable_cache } from "next/cache";
+
+const getHomepageReviews = unstable_cache(
+  () => getPublishedReviews({ featuredOnly: true, limit: 6 }),
+  ["public-homepage-reviews-v1"],
+  { revalidate: 3600, tags: ["public-reviews"] },
+);
 
 export async function HomepageReviews() {
-  const reviews = await getPublishedReviews({ featuredOnly: true, limit: 6 });
+  const reviews = await getHomepageReviews();
   if (!reviews.length) return null;
   return (
     <section className="bg-[#F4E8DA] py-16 sm:py-20">

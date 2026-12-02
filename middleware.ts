@@ -1,5 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { prefersMarkdown } from "@/lib/agents/negotiation";
+import { homepageMarkdown } from "@/lib/agents/public-content";
 
 const websiteOnlyPrefixes = [
   "/admin",
@@ -35,6 +37,22 @@ function isWebsiteOnlyBlockedPath(pathname: string) {
 
 // Edge middleware remains necessary until OpenNext supports Next.js 16 Node proxy.
 export async function middleware(request: NextRequest) {
+  if (
+    request.nextUrl.pathname === "/" &&
+    ["GET", "HEAD"].includes(request.method) &&
+    !request.headers.has("rsc") &&
+    !request.headers.has("next-router-prefetch") &&
+    prefersMarkdown(request.headers.get("accept"))
+  ) {
+    // Return the representation directly: App Router rendering overwrites Vary.
+    return new NextResponse(request.method === "HEAD" ? null : homepageMarkdown(), {
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        Vary: "Accept",
+        "Cache-Control": "private, no-store",
+      },
+    });
+  }
   // Public deployments are website-only by default. The internal staff application must opt in
   // explicitly with PUBLIC_WEBSITE_ONLY=false in its separate, authenticated environment.
   const explicitlyWebsiteOnly = process.env.PUBLIC_WEBSITE_ONLY === "true";

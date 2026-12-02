@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/auth/supabase-admin";
 import { ownerSuppliedReviews } from "./owner-supplied";
 import type { ManagedReview, PublicReview, ReviewSource } from "./types";
+import { toPublicReview } from "./public";
 
 type ReviewRow = {
   id: string;
@@ -75,9 +76,10 @@ export async function getPublishedReviews(options?: {
     .eq("published", true)
     .is("archived_at", null)
     .order("display_order", { ascending: true })
-    .order("review_date", { ascending: false });
+    .order("review_date", { ascending: false })
+    .abortSignal(AbortSignal.timeout(1500));
   const { data, error } = await query;
-  const databaseReviews = error ? [] : (data as ReviewRow[]).map(mapReview);
+  const databaseReviews = error ? [] : (data as ReviewRow[]).map(mapReview).map(toPublicReview);
   const databaseKeys = new Set(
     databaseReviews.map((review) =>
       `${review.source}:${review.reviewerDisplayName}:${review.reviewDate}`.toLowerCase(),

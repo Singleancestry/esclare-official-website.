@@ -54,7 +54,7 @@ function openingHoursSpecification(branch: ClinicBranch) {
 
 function branchNode(branch: ClinicBranch) {
   return {
-    "@type": ["MedicalClinic", "HealthAndBeautyBusiness"],
+    "@type": ["LocalBusiness", "MedicalClinic", "HealthAndBeautyBusiness"],
     "@id": `${siteUrl}/branches/${branch.code}#clinic`,
     url: `${siteUrl}/branches/${branch.code}`,
     parentOrganization: { "@id": organizationId },
@@ -82,11 +82,20 @@ export const organizationSchema = {
       "@type": "Organization",
       "@id": organizationId,
       name: BUSINESS_NAME,
+      description:
+        "Aesthetic and laser clinic serving Naga City and Daet in the Bicol Region, Philippines.",
       url: siteUrl,
       email: "esclarenaga@gmail.com",
       logo: `${siteUrl}/og-esclare.jpg`,
       image: `${siteUrl}/og-esclare.jpg`,
       telephone: clinicBranches[0].phoneHref,
+      address: { "@type": "PostalAddress", ...postalAddress.naga },
+      contactPoint: clinicBranches.map((branch) => ({
+        "@type": "ContactPoint",
+        telephone: branch.phoneHref,
+        contactType: "Appointments and inquiries",
+        url: `${siteUrl}/branches/${branch.code}`,
+      })),
       sameAs: [
         ...clinicBranches.map((branch) => branch.facebook),
         "https://www.youtube.com/channel/UCZY6USbfDyb44KVJWZlzUsA",

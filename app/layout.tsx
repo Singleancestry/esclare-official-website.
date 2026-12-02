@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: { default: BUSINESS_NAME, template: `%s | ${BUSINESS_NAME}` },
   description:
     "Premium aesthetic and wellness care in Naga City and Daet, with thoughtful assessment and clear treatment guidance.",
+  other: { "is-agentic-site-type": "business" },
   robots: isPreviewDeployment
     ? { index: false, follow: false, noarchive: true, noimageindex: true }
     : undefined,
