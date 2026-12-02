@@ -9,7 +9,7 @@ import { POST } from "@/app/mcp/route";
 describe("agent-readable public information", () => {
   it("renders valid schema in HTML without running scripts and escapes closing tags", () => {
     const html = renderToStaticMarkup(<JsonLd schema={organizationSchema} />);
-    const text = html.match(/<script[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const text = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i)?.[1];
     expect(text).toBeTruthy();
     const schema = JSON.parse(text!);
     expect(
