@@ -104,7 +104,7 @@ test("booking analytics excludes entered personal information", async ({ page })
   await page.goto("/appointment-request");
   await expect.poll(() => page.evaluate(() => typeof Reflect.get(window, "gtag"))).toBe("function");
   await page.getByLabel("Full name").fill("Reagan Test");
-  await page.getByLabel("Treatment").selectOption({ index: 1 });
+  await page.locator("main").getByLabel("Treatment").selectOption({ index: 1 });
 
   const serialized = await page.evaluate(() => {
     const analyticsWindow = window as Window & {

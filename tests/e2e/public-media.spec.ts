@@ -48,7 +48,7 @@ test("gallery and diode pages expose accurate launch content", async ({ page }) 
 
   await page.goto("/diode-laser");
   await expect(
-    page.getByRole("heading", { name: "Smoother routines, thoughtfully planned." }),
+    page.getByRole("heading", { name: "Ares Quattro 4D Diode Laser Hair Removal" }),
   ).toBeVisible();
   await expect(page.getByText("Results vary.")).toBeVisible();
   await expect(page.getByText("4D diode technology")).toBeVisible();
@@ -56,15 +56,15 @@ test("gallery and diode pages expose accurate launch content", async ({ page }) 
 
 test("Daet branch page uses authentic photography and accurate details", async ({ page }) => {
   await page.goto("/branches/daet");
-  await expect(page.getByRole("heading", { name: "ESCLARE DAET", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ESCLARE Daet", exact: true })).toBeVisible();
   await expect(
     page.getByRole("img", {
       name: "The authentic ESCLARE Daet reception with the illuminated ESCLARE wordmark",
     }),
   ).toBeVisible();
-  await expect(page.getByText("Tuesday-Sunday, 9:30 AM-6:00 PM")).toBeVisible();
+  await expect(page.locator("main").getByText("Tuesday-Sunday, 9:30 AM-6:00 PM")).toBeVisible();
   await expect(
-    page.getByText("Approved, bookable treatments except Fractional Laser."),
+    page.getByText("Fractional Laser and Scar Care is available through the Naga branch."),
   ).toBeVisible();
 });
 
