@@ -35,10 +35,12 @@ test("metadata and structured data use the canonical business name", async ({ pa
   expect(html).not.toMatch(/Aesthetic\s*(?:&|and)\s*Wellness Clinic/i);
 
   await page.goto("/skin-education/diode-laser-hair-removal-guide");
-  await expect(page).toHaveTitle("Ares Quattro — 4D Diode Hair Removal | Esclare Aesthetic Center");
+  await expect(page).toHaveTitle(
+    "4D Diode Laser Hair Removal Guide | Sessions & Aftercare | Esclare Aesthetic Center",
+  );
 
   await page.goto("/branches/naga");
-  await expect(page).toHaveTitle("Esclare Aesthetic Center – Naga");
+  await expect(page).toHaveTitle("Esclare Aesthetic Center – Naga City");
 });
 
 test("sitemap includes the root and excludes the legacy homepage", async ({ request }) => {
@@ -100,26 +102,18 @@ test("booking analytics excludes entered personal information", async ({ page })
     );
   });
   await page.goto("/appointment-request");
+  await expect.poll(() => page.evaluate(() => typeof Reflect.get(window, "gtag"))).toBe("function");
   await page.getByLabel("Full name").fill("Reagan Test");
-  await page.getByLabel("Treatment").selectOption({ index: 1 });
+  await page.locator("main").getByLabel("Treatment").selectOption({ index: 1 });
 
   const serialized = await page.evaluate(() => {
-    const analyticsWindow = window as Window & { dataLayer?: unknown[] };
+    const analyticsWindow = window as Window & {
+      dataLayer?: ArrayLike<unknown>[];
+    };
     const allowedEvents = new Set(["booking_form_started", "treatment_selected"]);
     const publicEvents = (analyticsWindow.dataLayer ?? [])
-      .filter((entry): entry is Record<string, unknown> =>
-        Boolean(
-          entry &&
-          typeof entry === "object" &&
-          "event" in entry &&
-          allowedEvents.has(String((entry as Record<string, unknown>).event)),
-        ),
-      )
-      .map((entry) => ({
-        event: entry.event,
-        branch: entry.branch,
-        treatment: entry.treatment,
-      }));
+      .filter((entry) => entry?.[0] === "event" && allowedEvents.has(String(entry[1])))
+      .map((entry) => ({ event: entry[1], parameters: entry[2] }));
     return JSON.stringify(publicEvents);
   });
   expect(serialized).toContain("booking_form_started");
@@ -133,4 +127,42 @@ test("branches page has one local-search heading", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Visit ESCLARE in Naga City or Daet" }),
   ).toBeVisible();
+});
+
+test("visible hours and clinic schema agree across branch and visit pages", async ({ page }) => {
+  for (const path of [
+    "/",
+    "/branches",
+    "/contact",
+    "/treatments",
+    "/diode-laser",
+    "/treatments/pico-glow-face",
+  ]) {
+    await page.goto(path);
+    for (const hours of ["Monday-Sunday, 10:00 AM-7:00 PM", "Tuesday-Sunday, 9:30 AM-6:00 PM"]) {
+      await expect(page.getByText(hours, { exact: false }).first()).toBeVisible();
+    }
+  }
+  for (const branch of ["naga", "daet"]) {
+    await page.goto(`/branches/${branch}`);
+    const hours =
+      branch === "naga" ? "Monday-Sunday, 10:00 AM-7:00 PM" : "Tuesday-Sunday, 9:30 AM-6:00 PM";
+    await expect(page.locator("main").getByText(hours, { exact: false })).toBeVisible();
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const clinic = scripts
+      .flatMap((script) => JSON.parse(script)["@graph"] ?? [])
+      .find((node) => node["@id"]?.endsWith(`/branches/${branch}#clinic`));
+    const days = clinic.openingHoursSpecification.flatMap(
+      (spec: { dayOfWeek: string[] }) => spec.dayOfWeek,
+    );
+    expect(days.includes("Monday")).toBe(branch === "naga");
+    expect(days).toHaveLength(branch === "naga" ? 7 : 6);
+  }
+  await page.goto("/appointment-request");
+  const label = page.locator("#selected-branch-hours");
+  await expect(label).toContainText("Monday-Sunday, 10:00 AM-7:00 PM");
+  await expect(label).toContainText("Last client at 6:30 PM");
+  await page.locator('select[name="branchCode"]').selectOption("daet");
+  await expect(label).toContainText("Tuesday-Sunday, 9:30 AM-6:00 PM");
+  await expect(page.locator("#selected-branch-doctor")).toContainText("only by request");
 });

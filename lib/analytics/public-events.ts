@@ -16,7 +16,7 @@ export type PublicAnalyticsEvent =
   | "treatment_selected";
 
 type AnalyticsWindow = Window & {
-  dataLayer?: Array<Record<string, unknown>>;
+  gtag?: (command: "event", event: string, parameters: Record<string, unknown>) => void;
   fbq?: (command: "trackCustom", event: string, parameters: Record<string, unknown>) => void;
 };
 
@@ -29,10 +29,7 @@ export function trackPublicEvent(
   if (!consent?.analytics && !consent?.marketing) return;
   const analyticsWindow = window as AnalyticsWindow;
   const payload = { event, ...parameters };
-  if (consent.analytics) {
-    analyticsWindow.dataLayer ??= [];
-    analyticsWindow.dataLayer.push(payload);
-  }
+  if (consent.analytics) analyticsWindow.gtag?.("event", event, parameters);
   if (consent.marketing) analyticsWindow.fbq?.("trackCustom", event, parameters);
   window.dispatchEvent(new CustomEvent("esclare:analytics", { detail: payload }));
 }

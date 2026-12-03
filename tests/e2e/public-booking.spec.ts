@@ -17,7 +17,7 @@ test("public booking requires a name before opening Messenger", async ({ page, c
   await expect(messenger).toHaveURL("https://m.me/625552207599338");
   await expect(page.getByText("Request ready")).toBeVisible();
   await expect(page.getByText(/My name is Sample Client/)).toBeVisible();
-  await expect(page.getByText(/Online saving is not configured yet/)).toBeVisible();
+  await expect(page.getByText(/Paste and send the copied message in Messenger/)).toBeVisible();
   await expect(page.getByText("No deposit is required.")).toBeVisible();
 });
 
@@ -35,8 +35,8 @@ test("public booking copies visit details and opens the selected branch chat", a
   });
   await page.goto("/appointment-request");
   await page.getByLabel("Full name Required").fill("Sample Client");
-  await page.getByLabel("Branch").selectOption("daet");
-  const treatment = page.getByLabel("Treatment");
+  await page.locator("main").getByLabel("Branch").selectOption("daet");
+  const treatment = page.locator("main").getByLabel("Treatment");
   await treatment.selectOption("korean-facial");
   const treatmentName = await treatment.locator("option:checked").innerText();
   const future = new Date();

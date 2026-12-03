@@ -71,9 +71,9 @@ export type EducationArticle = {
 const educationArticleSource: ReadonlyArray<EducationArticle> = [
   {
     slug: "diode-laser-hair-removal-guide",
-    title: "Ares Quattro — 4D Diode Hair Removal",
+    title: "4D Diode Laser Hair Removal Guide",
     excerpt:
-      "How diode laser supports long-lasting hair reduction, why visits are spaced apart, and how to prepare and care for the treated skin.",
+      "Diode laser works best on actively growing hair, so visits are spaced to match regrowth in the treated area. Learn how to prepare, what to expect at a first visit, and how to care for the skin afterward.",
     category: "laser-treatments",
     tags: ["diode laser", "hair reduction", "underarms"],
     heroImage: "/images/optimized/treatments/diode/diode-underarm-treatment.webp",
@@ -85,7 +85,7 @@ const educationArticleSource: ReadonlyArray<EducationArticle> = [
     publishedAt: "2026-07-19",
     updatedAt: "2026-11-12",
     readingMinutes: 3,
-    seoTitle: "Ares Quattro — 4D Diode Hair Removal",
+    seoTitle: "4D Diode Laser Hair Removal Guide | Sessions & Aftercare",
     metaDescription:
       "How diode laser supports long-lasting hair reduction, why visits are spaced apart, and how to prepare and care for the treated skin.",
     keyTakeaways: [
@@ -112,7 +112,7 @@ const educationArticleSource: ReadonlyArray<EducationArticle> = [
       },
       {
         id: "what-to-expect",
-        title: "During the appointment",
+        title: "What to expect at your first visit",
         paragraphs: [
           "Tell the provider about a recent tan, new medicines or a reaction to a previous session. After checking the area, the provider prepares the skin and supplies protective eyewear. You may feel warmth or a brief snapping sensation as the handpiece passes over the area.",
         ],
@@ -177,7 +177,11 @@ const educationArticleSource: ReadonlyArray<EducationArticle> = [
       },
     ],
     relatedArticles: ["why-underarms-become-dark"],
-    relatedTreatments: [{ label: "4D Diode Laser Hair Reduction", href: "/diode-laser" }],
+    relatedTreatments: [
+      { label: "4D Diode Laser Hair Removal", href: "/diode-laser" },
+      { label: "ESCLARE Naga City clinic hours and directions", href: "/branches/naga" },
+      { label: "ESCLARE Daet clinic hours and directions", href: "/branches/daet" },
+    ],
   },
   {
     slug: "pico-laser-facial-pigmentation",

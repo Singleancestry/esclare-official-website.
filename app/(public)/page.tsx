@@ -1,4 +1,5 @@
 import type { Metadata, Route } from "next";
+import { getBranch } from "@/lib/clinic/details";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, MapPin, ShieldCheck, Stethoscope } from "lucide-react";
@@ -416,13 +417,13 @@ export default function PublicHomePage() {
                 name: "Naga City",
                 image: branchHeroImages.naga,
                 href: "/branches/naga",
-                detail: "Daily, 10:00 AM-7:00 PM",
+                detail: getBranch("naga").schedule,
               },
               {
                 name: "Daet",
                 image: branchHeroImages.daet,
                 href: "/branches/daet",
-                detail: "Tuesday-Sunday, 9:30 AM-6:00 PM",
+                detail: getBranch("daet").schedule,
               },
             ].map((branch) => (
               <Link

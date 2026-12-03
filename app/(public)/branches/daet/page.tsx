@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedLink } from "@/components/public/tracked-link";
 import {
   ArrowRight,
   Clock3,
@@ -57,19 +58,31 @@ export default function DaetBranchPage() {
               J. Lukban Street · Camarines Norte
             </p>
             <h1 className="mt-5 font-serif text-[clamp(3.1rem,10vw,7rem)] font-semibold leading-[0.9] text-white">
-              ESCLARE DAET
+              ESCLARE Daet
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#F4EAE3] sm:text-base">
               A bright, welcoming branch for considered aesthetic and wellness care, shown through
               authentic ESCLARE photography.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/appointment-request?branch=daet" className="luxury-button-light">
+              <TrackedLink
+                href="/appointment-request?branch=daet"
+                className="luxury-button-light"
+                event="booking_button_clicked"
+                parameters={{ branch: "daet" }}
+              >
                 Request a Daet visit <ArrowRight size={16} />
-              </Link>
-              <a href={daet.maps} target="_blank" rel="noreferrer" className="luxury-button-ghost">
+              </TrackedLink>
+              <TrackedLink
+                href={daet.maps}
+                target="_blank"
+                rel="noreferrer"
+                className="luxury-button-ghost"
+                event="directions_clicked"
+                parameters={{ branch: "daet" }}
+              >
                 Get directions <ExternalLink size={15} />
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </div>
@@ -101,30 +114,36 @@ export default function DaetBranchPage() {
             <div className="bg-[#FBF8F2] p-6">
               <Clock3 className="text-[#9A7740]" size={20} />
               <h3 className="mt-5 font-sans text-sm font-bold text-[#481827]">Opening hours</h3>
-              <p className="mt-2 text-sm leading-6 text-[#62595C]">{daet.schedule}</p>
+              <p className="mt-2 text-sm leading-6 text-[#62595C]">
+                {daet.schedule}. Closed Monday.
+              </p>
               <p className="mt-3 text-xs leading-6 text-[#71686B]">{daet.doctorSchedule}</p>
             </div>
             <div className="bg-[#FBF8F2] p-6">
               <Phone className="text-[#9A7740]" size={20} />
               <h3 className="mt-5 font-sans text-sm font-bold text-[#481827]">Call or SMS</h3>
-              <a
+              <TrackedLink
                 href={`tel:${daet.phoneHref}`}
+                event="phone_clicked"
+                parameters={{ branch: "daet" }}
                 className="mt-2 inline-block text-sm font-semibold text-[#5B1830]"
               >
                 {daet.phone}
-              </a>
+              </TrackedLink>
             </div>
             <div className="bg-[#FBF8F2] p-6">
               <MessageCircle className="text-[#9A7740]" size={20} />
               <h3 className="mt-5 font-sans text-sm font-bold text-[#481827]">Facebook</h3>
-              <a
+              <TrackedLink
                 href={daet.facebook}
+                event="facebook_page_clicked"
+                parameters={{ branch: "daet" }}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#5B1830]"
               >
                 ESCLARE Daet <Facebook size={15} />
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </div>
@@ -136,13 +155,28 @@ export default function DaetBranchPage() {
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D4B77D]">
               Daet treatment availability
             </p>
-            <h2 className="mt-3 text-3xl text-white">
-              Approved, bookable treatments except Fractional Laser.
-            </h2>
+            <h2 className="mt-3 text-3xl text-white">Treatments in Daet</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[#E7DAD2]">
-              Treatment availability is confirmed by the branch based on the appropriate doctor or
-              staff member, room, and equipment.
+              The Daet team confirms provider, room, and equipment availability. Fractional Laser
+              and Scar Care is available through the Naga branch.
             </p>
+            <ul className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-[#E8D5B5]">
+              <li>
+                <Link className="public-link" href="/diode-laser">
+                  4D diode laser
+                </Link>
+              </li>
+              <li>
+                <Link className="public-link" href="/treatments/pico-glow-face">
+                  Pico Glow
+                </Link>
+              </li>
+              <li>
+                <Link className="public-link" href="/treatments#facials">
+                  Facials
+                </Link>
+              </li>
+            </ul>
           </div>
           <Link href="/treatments" className="luxury-button-light">
             View treatments <ArrowRight size={16} />
@@ -162,9 +196,14 @@ export default function DaetBranchPage() {
               Request availability with ESCLARE Daet.
             </h2>
           </div>
-          <Link href="/appointment-request?branch=daet" className="luxury-button-light">
+          <TrackedLink
+            href="/appointment-request?branch=daet"
+            className="luxury-button-light"
+            event="booking_button_clicked"
+            parameters={{ branch: "daet" }}
+          >
             Request a visit <ArrowRight size={16} />
-          </Link>
+          </TrackedLink>
         </div>
       </section>
     </main>

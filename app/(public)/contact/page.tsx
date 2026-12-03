@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink, Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { clinicBranches } from "@/lib/clinic/details";
+import { TrackedLink } from "@/components/public/tracked-link";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -31,9 +32,6 @@ export default function ContactPage() {
               className="border-t-4 border-[#C4A064] bg-white p-6 shadow-[0_20px_50px_rgba(55,28,37,0.08)] sm:p-9"
               data-reveal
             >
-              <p className="public-eyebrow">
-                {branch.code === "naga" ? "Open daily" : "Tuesday-Sunday"}
-              </p>
               <h2 className="mt-3 text-3xl text-[#481827]">{branch.name}</h2>
               <p className="mt-4 flex gap-3 text-sm leading-7 text-[#62595C]">
                 <MapPin className="mt-1 shrink-0 text-[#9A7740]" size={18} /> {branch.address}
@@ -43,13 +41,20 @@ export default function ContactPage() {
                 {branch.lastClient ? ` · ${branch.lastClient}` : ""}
               </p>
               <div className="mt-7 grid gap-3">
-                <a href={`tel:${branch.phoneHref}`} className="luxury-button justify-between">
+                <TrackedLink
+                  href={`tel:${branch.phoneHref}`}
+                  event="phone_clicked"
+                  parameters={{ branch: branch.code }}
+                  className="luxury-button justify-between"
+                >
                   <span className="inline-flex items-center gap-2">
                     <Phone size={17} /> {branch.phone}
                   </span>
-                </a>
-                <a
+                </TrackedLink>
+                <TrackedLink
                   href={branch.messenger}
+                  event="messenger_button_clicked"
+                  parameters={{ branch: branch.code }}
                   target="_blank"
                   rel="noreferrer"
                   className="luxury-button-outline justify-between"
@@ -58,7 +63,7 @@ export default function ContactPage() {
                     <MessageCircle size={17} /> Messenger
                   </span>
                   <ExternalLink size={15} />
-                </a>
+                </TrackedLink>
                 <a
                   href={branch.facebook}
                   target="_blank"
@@ -70,8 +75,10 @@ export default function ContactPage() {
                   </span>
                   <ExternalLink size={15} />
                 </a>
-                <a
+                <TrackedLink
                   href={branch.maps}
+                  event="directions_clicked"
+                  parameters={{ branch: branch.code }}
                   target="_blank"
                   rel="noreferrer"
                   className="luxury-button-outline justify-between"
@@ -80,7 +87,7 @@ export default function ContactPage() {
                     <MapPin size={17} /> Get directions
                   </span>
                   <ExternalLink size={15} />
-                </a>
+                </TrackedLink>
               </div>
             </article>
           ))}
