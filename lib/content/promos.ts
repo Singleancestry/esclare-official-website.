@@ -1,12 +1,14 @@
 type Offer = {
   name: string;
   prices: readonly string[];
+  treatmentHref?: string;
   inclusions?: string;
   freebies?: readonly string[];
 };
 
 type PromoGroup = {
   title: string;
+  anchor?: string;
   image: { src: string; alt: string };
   offers: readonly Offer[];
 };
@@ -17,6 +19,7 @@ export const december2026PromoTerms =
 export const december2026Promos: readonly PromoGroup[] = [
   {
     title: "Diode & Pico Laser",
+    anchor: "diode-promos",
     image: {
       src: "/images/optimized/treatments/diode/diode-underarm-treatment.webp",
       alt: "Diode laser handpiece at the underarm",
@@ -24,6 +27,7 @@ export const december2026Promos: readonly PromoGroup[] = [
     offers: [
       {
         name: "Diode Underarms 4D wavelenght",
+        treatmentHref: "/diode-laser",
         prices: ["₱5,899"],
         inclusions: "Non trasferable Non Refundable valid for 12 months no hair no treatment basis",
         freebies: [
@@ -48,6 +52,7 @@ export const december2026Promos: readonly PromoGroup[] = [
       },
       {
         name: "Pico Glow Laser- for Body Area",
+        treatmentHref: "/treatments/pico-glow-body",
         prices: ["₱7,999"],
         inclusions:
           "15 sessions for any area: bikini line, underarms, lips, eyebrows, elbows, knees, toes, or knuckles. Choose any area; 1 area = 1 session; 20 spots = 1 session; 1 spot is approximately the size of a ₱1 coin.",
@@ -61,6 +66,7 @@ export const december2026Promos: readonly PromoGroup[] = [
       },
       {
         name: "Pico Glow Laser Face (genesis) or Carbon Peel Laser",
+        treatmentHref: "/treatments/pico-glow-face",
         prices: ["₱5,999"],
         inclusions:
           "Pico Glow Laser with PDRN (Polydeoxyribonucleotide) skin-repair and rejuvenation treatment Promo Package is valid for up to 18 Months",
@@ -83,6 +89,7 @@ export const december2026Promos: readonly PromoGroup[] = [
     offers: [
       {
         name: "Brazialian Diode Laser 4D Wavelenght",
+        treatmentHref: "/diode-laser",
         prices: ["₱6,999"],
         inclusions: "4 Sessions",
         freebies: ["1 Free session of Diode Underarms"],
@@ -101,6 +108,7 @@ export const december2026Promos: readonly PromoGroup[] = [
       },
       {
         name: "Lower Legs Diode Laser (4D Wavelength Diode)",
+        treatmentHref: "/diode-laser",
         prices: ["₱9,999"],
         inclusions: "4 Sessions",
         freebies: [
@@ -113,6 +121,7 @@ export const december2026Promos: readonly PromoGroup[] = [
       },
       {
         name: "Full Legs Diode Laser (4D Wavelength Diode)",
+        treatmentHref: "/diode-laser",
         prices: ["₱14,999"],
         inclusions: "4 Sessions",
         freebies: [
@@ -138,14 +147,17 @@ export const december2026Promos: readonly PromoGroup[] = [
       },
       {
         name: "Acne Cleanse Facial",
+        treatmentHref: "/treatments/acne-cleanse",
         prices: ["₱1,500 - 3 sessions", "₱3,200 - 6 sessions"],
       },
       {
         name: "Exfoliare Facial",
+        treatmentHref: "/treatments/exfoliare",
         prices: ["₱1,300 - 3 sessions"],
       },
       {
         name: "Intense Hydrating Facial with Cryoelectroporation",
+        treatmentHref: "/treatments/intense-hydrating",
         prices: ["₱4,000 - 5 sessions"],
       },
       {

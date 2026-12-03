@@ -6,9 +6,9 @@ import { diodeMachine } from "@/lib/clinic/media";
 import { TreatmentVisitLinks } from "@/components/public/treatment-visit-links";
 
 export const metadata: Metadata = {
-  title: "4D Diode Laser Hair Reduction",
+  title: { absolute: "4D Diode Laser Hair Removal in Naga & Daet | Esclare" },
   description:
-    "Learn about ESCLARE's four-wavelength diode laser hair-reduction service, session guidance, treatment areas, and package menu.",
+    "Explore 4D diode laser hair removal for underarms, legs and other areas. See package prices and request an assessment with ESCLARE in Naga City or Daet.",
   alternates: { canonical: "/diode-laser" },
 };
 const areas = [
@@ -29,12 +29,12 @@ export default function DiodeLaserPage() {
               4-wavelength laser hair reduction
             </p>
             <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.98] sm:text-7xl">
-              Smoother routines, thoughtfully planned.
+              Ares Quattro 4D Diode Laser Hair Removal
             </h1>
             <p className="mt-6 max-w-2xl leading-8 text-[#E7DAD2]">
-              A non-invasive hair-reduction service using a four-wavelength diode platform with
-              cooling support. Treatment settings, intervals, and the number of sessions are
-              tailored after assessment.
+              4D diode laser aims to reduce hair regrowth over a series of visits. Ask the Naga City
+              or Daet team about availability. Your provider tailors the settings, session spacing,
+              and number of visits after assessment.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/appointment-request" className="luxury-button-light">
@@ -112,6 +112,10 @@ export default function DiodeLaserPage() {
                 </p>
               ))}
             </div>
+            <p className="mt-5 text-sm leading-7 text-[#62595C]">
+              For underarms, the provider checks the skin and hair before selecting settings. Follow
+              the clinic’s preparation and aftercare instructions for this area.
+            </p>
           </div>
           <div className="border-l border-[#C4A064] pl-6 sm:pl-10">
             <p className="public-eyebrow">Session guidance</p>
@@ -128,6 +132,11 @@ export default function DiodeLaserPage() {
             <Link href="/treatments#4d-diode-packages" className="luxury-button mt-7">
               View package prices <ArrowRight size={16} />
             </Link>
+            <p className="mt-4 text-sm">
+              <Link className="public-link" href="/promos#diode-promos">
+                See December diode offers at ESCLARE Naga
+              </Link>
+            </p>
           </div>
         </div>
       </section>
@@ -156,7 +165,7 @@ export default function DiodeLaserPage() {
       <TreatmentVisitLinks
         guide={{
           href: "/skin-education/diode-laser-hair-removal-guide" as Route,
-          label: "Read the diode laser guide",
+          label: "4D diode laser guide for sessions and aftercare",
         }}
         video={{
           href: "/treatments#treatment-videos-heading",

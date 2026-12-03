@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import Link from "next/link";
+import { clinicBranches } from "@/lib/clinic/details";
 
 export function TreatmentVisitLinks({
   guide,
@@ -18,16 +19,14 @@ export function TreatmentVisitLinks({
         rates, and whether you need an assessment before booking.
       </p>
       <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-        <li>
-          <Link className="public-link" href="/branches/naga">
-            Naga branch details
-          </Link>
-        </li>
-        <li>
-          <Link className="public-link" href="/branches/daet">
-            Daet branch details
-          </Link>
-        </li>
+        {clinicBranches.map((branch) => (
+          <li key={branch.code}>
+            <Link className="public-link" href={`/branches/${branch.code}`}>
+              {branch.name} clinic hours
+            </Link>
+            <p className="mt-1 font-normal">{branch.schedule}</p>
+          </li>
+        ))}
         {guide && (
           <li>
             <Link className="public-link" href={guide.href}>

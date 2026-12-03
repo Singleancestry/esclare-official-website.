@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedLink } from "@/components/public/tracked-link";
 import { ArrowRight, Clock3, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ClinicGallery } from "@/components/public/clinic-gallery";
 import { BUSINESS_NAME } from "@/lib/clinic/brand";
@@ -10,13 +11,13 @@ import { branchHeroImages } from "@/lib/clinic/media";
 const naga = getBranch("naga");
 
 export const metadata: Metadata = {
-  title: { absolute: `${BUSINESS_NAME} – Naga` },
+  title: { absolute: `${BUSINESS_NAME} – Naga City` },
   description:
     "Visit ESCLARE Naga at Elias Angeles Street corner Paz Street. View authentic clinic photos, hours, directions, contact details, and booking information.",
   alternates: { canonical: "/branches/naga" },
   openGraph: {
     siteName: BUSINESS_NAME,
-    title: `${BUSINESS_NAME} – Naga`,
+    title: `${BUSINESS_NAME} – Naga City`,
     description: "Plan a visit to ESCLARE Naga City.",
     images: [{ url: branchHeroImages.naga.src, alt: "The authentic ESCLARE Naga clinic" }],
   },
@@ -42,19 +43,31 @@ export default function NagaBranchPage() {
               Elias Angeles Street · Naga City
             </p>
             <h1 className="mt-5 font-serif text-[clamp(3.1rem,10vw,7rem)] font-semibold leading-[0.9] text-white">
-              ESCLARE NAGA
+              ESCLARE Naga City
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#F4EAE3] sm:text-base">
               Aesthetic, laser, wellness, and doctor-required care in the center of Naga, subject to
               assessment and confirmed provider availability.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/appointment-request?branch=naga" className="luxury-button-light">
+              <TrackedLink
+                href="/appointment-request?branch=naga"
+                className="luxury-button-light"
+                event="booking_button_clicked"
+                parameters={{ branch: "naga" }}
+              >
                 Request a Naga visit <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a href={naga.maps} target="_blank" rel="noreferrer" className="luxury-button-ghost">
+              </TrackedLink>
+              <TrackedLink
+                href={naga.maps}
+                target="_blank"
+                rel="noreferrer"
+                className="luxury-button-ghost"
+                event="directions_clicked"
+                parameters={{ branch: "naga" }}
+              >
                 Get directions <ExternalLink size={15} aria-hidden="true" />
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </div>
@@ -78,30 +91,64 @@ export default function NagaBranchPage() {
             <div className="bg-[#FBF8F2] p-6">
               <Phone className="text-[#9A7740]" size={20} aria-hidden="true" />
               <h2 className="mt-5 font-sans text-sm font-bold text-[#481827]">Call or SMS</h2>
-              <a
+              <TrackedLink
                 href={`tel:${naga.phoneHref}`}
+                event="phone_clicked"
+                parameters={{ branch: "naga" }}
                 className="mt-2 inline-block text-sm font-semibold text-[#5B1830]"
               >
                 {naga.phone}
-              </a>
+              </TrackedLink>
             </div>
           </div>
           <div className="mt-8 border-l border-[#B98A4D] pl-5">
             <h2 className="text-2xl text-[#481827]">Doctor schedule</h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-[#62595C]">{naga.doctorSchedule}</p>
-            <a
+            <TrackedLink
               href={naga.messenger}
+              event="messenger_button_clicked"
+              parameters={{ branch: "naga" }}
               target="_blank"
               rel="noreferrer"
               className="public-link mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-[#59141D]"
             >
               <MessageCircle size={16} aria-hidden="true" /> Ask ESCLARE Naga
-            </a>
+            </TrackedLink>
           </div>
         </div>
       </section>
 
       <ClinicGallery branch="naga" />
+      <section className="public-container py-12" aria-labelledby="naga-treatments">
+        <h2 id="naga-treatments" className="public-subheading">
+          Treatments in Naga City
+        </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-7">
+          Ask the Naga team to confirm treatment and provider availability for your preferred day.
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
+          <li>
+            <Link className="public-link" href="/diode-laser">
+              4D diode laser
+            </Link>
+          </li>
+          <li>
+            <Link className="public-link" href="/treatments/pico-glow-face">
+              Pico Glow
+            </Link>
+          </li>
+          <li>
+            <Link className="public-link" href="/treatments#facials">
+              Facials
+            </Link>
+          </li>
+          <li>
+            <Link className="public-link" href="/treatments#doctor-procedures">
+              Doctor procedures
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <section className="bg-[#5B1830] py-14 text-white">
         <div className="public-container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -109,9 +156,14 @@ export default function NagaBranchPage() {
             <p className="text-xs font-bold uppercase text-[#E8D5B5]">Requested is not confirmed</p>
             <h2 className="mt-3 text-3xl text-white">Ask the Naga team to confirm your visit.</h2>
           </div>
-          <Link href="/appointment-request?branch=naga" className="luxury-button-light">
+          <TrackedLink
+            href="/appointment-request?branch=naga"
+            className="luxury-button-light"
+            event="booking_button_clicked"
+            parameters={{ branch: "naga" }}
+          >
             Request availability <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          </TrackedLink>
         </div>
       </section>
     </main>

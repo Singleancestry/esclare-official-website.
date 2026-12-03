@@ -13,6 +13,7 @@ import {
   treatments,
 } from "@/lib/services/catalog";
 import { treatmentNavigationItems } from "@/lib/services/treatment-navigation";
+import { TreatmentVisitLinks } from "@/components/public/treatment-visit-links";
 
 export const metadata: Metadata = {
   title: "Treatments & Prices",
@@ -339,6 +340,7 @@ export default function TreatmentsPage() {
         </section>
       </div>
 
+      <TreatmentVisitLinks />
       <section className="bg-[#EEE6DA] py-14">
         <div className="public-container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>

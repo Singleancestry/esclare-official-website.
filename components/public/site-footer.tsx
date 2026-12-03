@@ -8,6 +8,7 @@ import { clinicBranches } from "@/lib/clinic/details";
 import { useSelectedBranch } from "@/components/public/branch-provider";
 import { trackPublicEvent } from "@/lib/analytics/public-events";
 import { OPEN_PRIVACY_SETTINGS_EVENT } from "@/lib/privacy/consent";
+import { TrackedLink } from "@/components/public/tracked-link";
 
 export function SiteFooter() {
   const { branch } = useSelectedBranch();
@@ -50,7 +51,14 @@ export function SiteFooter() {
             <Link href={"/reviews" as Route}>Reviews</Link>
             <Link href="/faq">FAQ</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/appointment-request">Book a consultation</Link>
+            <Link href="/promos">Promos</Link>
+            <TrackedLink
+              href={`/appointment-request?branch=${branch.code}`}
+              event="booking_button_clicked"
+              parameters={{ branch: branch.code }}
+            >
+              Request a Visit
+            </TrackedLink>
             <Link href={"/package-terms" as Route}>Package terms</Link>
           </nav>
         </div>
@@ -59,16 +67,21 @@ export function SiteFooter() {
           <div className="mt-5 space-y-6">
             {clinicBranches.map((branch) => (
               <div key={branch.code} className="text-sm">
-                <p className="font-serif text-xl">{branch.name}</p>
+                <Link href={`/branches/${branch.code}`} className="font-serif text-xl">
+                  {branch.name}
+                </Link>
                 <p className="mt-2 flex gap-2 leading-6 text-[#E6D6CC]">
                   <MapPin className="mt-1 shrink-0 text-[#D6B078]" size={14} /> {branch.address}
                 </p>
-                <a
+                <p className="mt-2 leading-6 text-[#E6D6CC]">{branch.schedule}</p>
+                <TrackedLink
                   className="mt-2 flex items-center gap-2 text-[#E2BF83]"
                   href={`tel:${branch.phoneHref}`}
+                  event="phone_clicked"
+                  parameters={{ branch: branch.code }}
                 >
                   <Phone size={14} /> {branch.phone}
-                </a>
+                </TrackedLink>
               </div>
             ))}
           </div>

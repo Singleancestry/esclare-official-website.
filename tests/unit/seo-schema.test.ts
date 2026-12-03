@@ -41,14 +41,21 @@ describe("organization schema", () => {
     );
   });
 
-  it("derives opening hours from operatingHours so Monday closures are never advertised", () => {
-    for (const clinic of clinics) {
-      const spec = clinic.openingHoursSpecification as ReadonlyArray<{ dayOfWeek: string[] }>;
-      const days = spec.flatMap((entry) => entry.dayOfWeek);
-
-      expect(days).not.toContain("Monday");
-      expect(days).toHaveLength(6);
-    }
+  it("publishes seven days for Naga and only Tuesday-Sunday for Daet", () => {
+    expect(clinics[0].openingHoursSpecification).toMatchObject([
+      {
+        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "10:00",
+        closes: "19:00",
+      },
+    ]);
+    expect(clinics[1].openingHoursSpecification).toMatchObject([
+      {
+        dayOfWeek: ["Sunday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:30",
+        closes: "18:00",
+      },
+    ]);
   });
 
   it("keeps the organization node addressable by treatment pages", () => {

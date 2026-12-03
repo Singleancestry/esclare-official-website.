@@ -104,33 +104,27 @@ test("MCCM Skin Support pages render without public administrative status wordin
   }
 });
 
-test("Treatments navigation exposes categories while Skin Support owns product links", async ({
-  page,
-}) => {
+test("desktop navigation leads with priority service links", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto("/");
-  const treatmentsMenu = page.locator("header details").filter({ hasText: "Treatments" });
-  await treatmentsMenu.locator("summary").click();
-  const expectedCategories = [
-    "All Treatments",
-    "Facial",
-    "Laser Brightening / Laser Treatments",
-    "4D Diode",
-    "Lifting",
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const trigger = nav.getByRole("button", { name: "Treatments links" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  for (const name of [
+    "4D Diode Laser Hair Removal",
+    "Pico Glow",
+    "Facials",
+    "HIFU",
     "Doctor Procedures",
-    "Wellness",
-    "Skin Support",
-  ];
-  for (const category of expectedCategories) {
-    await expect(treatmentsMenu.getByRole("link", { name: category, exact: true })).toBeVisible();
+  ]) {
+    await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
   }
-  await expect(treatmentsMenu.getByRole("link", { name: /MCCM|Rejuran/ })).toHaveCount(0);
-
-  await treatmentsMenu.getByRole("link", { name: "Skin Support", exact: true }).click();
-  await expect(page).toHaveURL(/\/treatments\/skin-support$/);
-  await expect(page.getByRole("heading", { name: "Professional skin support" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Rejuran/ })).toHaveCount(0);
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await nav.getByRole("link", { name: "Request a Visit", exact: true }).click();
+  await expect(page).toHaveURL(/\/appointment-request\?branch=naga$/);
 });
 
 test("Skin Support product photos and nested aliases resolve correctly", async ({ page }) => {
@@ -145,19 +139,26 @@ test("Skin Support product photos and nested aliases resolve correctly", async (
   }
 });
 
-test("mobile Treatments menu keeps the eight categories touch-friendly", async ({ page }) => {
+test("mobile navigation preserves ordering and opens individual branches", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Open menu" }).click();
-  const menu = page.getByRole("dialog", { name: "Site navigation" });
+  const menu = page.getByRole("navigation", { name: "Main navigation" });
   await expect(menu).toBeVisible();
-  await expect(menu.getByRole("link", { name: "Skin Support", exact: true })).toBeVisible();
-  await expect(menu.getByRole("link", { name: /MCCM|Rejuran/ })).toHaveCount(0);
+  await expect(menu.locator("div.relative > div > a")).toHaveText([
+    "Treatments",
+    "Branches",
+    "Promos",
+    "Skin Education",
+    "About",
+  ]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
-  await menu.getByRole("link", { name: "Skin Support", exact: true }).click();
-  await expect(page).toHaveURL(/\/treatments\/skin-support$/);
+  await menu.getByRole("button", { name: "Branches links" }).click();
+  await menu.getByRole("link", { name: "Daet", exact: true }).click();
+  await expect(page).toHaveURL(/\/branches\/daet$/);
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
 });
 
 test("package terms expose the current policy and printable acknowledgment", async ({ page }) => {

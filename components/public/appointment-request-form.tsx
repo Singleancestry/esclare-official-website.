@@ -186,6 +186,7 @@ export function AppointmentRequestForm({
             Branch
             <select
               name="branchCode"
+              aria-describedby="selected-branch-hours selected-branch-doctor"
               value={branchCode}
               onChange={(event) => {
                 trackFormStart();
@@ -205,7 +206,17 @@ export function AppointmentRequestForm({
                 </option>
               ))}
             </select>
-            <span className="font-normal normal-case tracking-normal text-[#77716A]">
+            <span
+              id="selected-branch-hours"
+              className="font-normal normal-case tracking-normal text-[#77716A]"
+            >
+              Clinic hours: {selectedBranch.schedule}
+              {selectedBranch.lastClient ? ` · ${selectedBranch.lastClient}` : ""}
+            </span>
+            <span
+              id="selected-branch-doctor"
+              className="font-normal normal-case tracking-normal text-[#77716A]"
+            >
               {selectedBranch.doctorSchedule}
             </span>
           </label>

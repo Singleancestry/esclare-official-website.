@@ -1,5 +1,26 @@
 export type BranchCode = "naga" | "daet";
 
+function regularHours(openMonday: boolean, opens: number, closes: number) {
+  function displayTime(minutes: number) {
+    const hour = Math.floor(minutes / 60);
+    return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
+  }
+
+  const window = { opens, closes };
+  return {
+    schedule: `${openMonday ? "Monday-Sunday" : "Tuesday-Sunday"}, ${displayTime(opens)}-${displayTime(closes)}`,
+    operatingHours: {
+      0: window,
+      1: openMonday ? window : null,
+      2: window,
+      3: window,
+      4: window,
+      5: window,
+      6: window,
+    },
+  };
+}
+
 export type ClinicBranch = {
   code: BranchCode;
   name: string;
@@ -27,17 +48,8 @@ export const clinicBranches: ReadonlyArray<ClinicBranch> = [
     facebook: "https://www.facebook.com/EsclareLaserCenter/",
     messenger: "https://m.me/625552207599338",
     maps: "https://maps.app.goo.gl/HQZQLvRmMoRpFbzD8",
-    schedule: "Tuesday-Sunday, 10:00 AM-7:00 PM",
+    ...regularHours(true, 10 * 60, 19 * 60),
     timezone: "Asia/Manila",
-    operatingHours: {
-      0: { opens: 10 * 60, closes: 19 * 60 },
-      1: null,
-      2: { opens: 10 * 60, closes: 19 * 60 },
-      3: { opens: 10 * 60, closes: 19 * 60 },
-      4: { opens: 10 * 60, closes: 19 * 60 },
-      5: { opens: 10 * 60, closes: 19 * 60 },
-      6: { opens: 10 * 60, closes: 19 * 60 },
-    },
     lastClient: "Last client at 6:30 PM",
     doctorSchedule:
       "Doctor-required services: Saturday, 1:00 PM-5:00 PM; may extend only for confirmed bookings and doctor availability.",
@@ -52,17 +64,8 @@ export const clinicBranches: ReadonlyArray<ClinicBranch> = [
     facebook: "https://www.facebook.com/esclaredaet/",
     messenger: "https://m.me/110985556908419",
     maps: "https://maps.app.goo.gl/EVxutbyww67M5dvJ7",
-    schedule: "Tuesday-Sunday, 9:30 AM-6:00 PM",
+    ...regularHours(false, 9 * 60 + 30, 18 * 60),
     timezone: "Asia/Manila",
-    operatingHours: {
-      0: { opens: 9 * 60 + 30, closes: 18 * 60 },
-      1: null,
-      2: { opens: 9 * 60 + 30, closes: 18 * 60 },
-      3: { opens: 9 * 60 + 30, closes: 18 * 60 },
-      4: { opens: 9 * 60 + 30, closes: 18 * 60 },
-      5: { opens: 9 * 60 + 30, closes: 18 * 60 },
-      6: { opens: 9 * 60 + 30, closes: 18 * 60 },
-    },
     doctorSchedule:
       "Doctor-required services are available only by request after staff confirms the doctor schedule; a requested slot is not automatically confirmed.",
     unavailableTreatments: ["Fractional Laser and Scar Care"],

@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { educationArticles, educationCategories } from "@/lib/content/skin-education";
 import { treatments } from "@/lib/services/catalog";
+import { siteUrl } from "@/lib/seo/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://127.0.0.1:3000";
   const staticPaths = [
     "/",
     "/treatments",
@@ -14,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/glp-1-slimming",
     "/skin-education",
     "/diode-laser",
+    "/promos",
     "/gallery",
     "/appointment-request",
     "/branches",
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...educationCategoryPaths,
     ...approvedArticlePaths,
   ].map((path) => ({
-    url: `${baseUrl}${path}`,
+    url: `${siteUrl}${path}`,
     lastModified: educationArticles.find((article) => path === `/skin-education/${article.slug}`)
       ?.updatedAt,
     changeFrequency: path === "/" ? "weekly" : "monthly",

@@ -42,8 +42,9 @@ test("mobile navigation remains keyboard and touch usable", async ({ page }) => 
   await expect(menu).toHaveCSS("width", "44px");
   await expect(menu).toHaveCSS("height", "44px");
   await menu.click();
-  await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "All Treatments", exact: true })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(nav).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Treatments", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
 });

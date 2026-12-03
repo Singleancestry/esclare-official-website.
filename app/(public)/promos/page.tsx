@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { december2026Promos, december2026PromoTerms } from "@/lib/content/promos";
@@ -43,7 +43,11 @@ export default function PromosPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {december2026Promos.map((group) => (
-            <article key={group.title} className="editorial-card self-start overflow-hidden">
+            <article
+              id={group.anchor}
+              key={group.title}
+              className="editorial-card scroll-mt-28 self-start overflow-hidden"
+            >
               <div className="relative aspect-[16/9] bg-[#F4E8DA]">
                 <Image
                   src={group.image.src}
@@ -56,9 +60,17 @@ export default function PromosPage() {
               <div className="p-6 sm:p-8">
                 <h3 className="font-serif text-2xl text-[#59141D]">{group.title}</h3>
                 <ul className="mt-4 divide-y divide-[#D8C9B4]">
-                  {group.offers.map(({ name, prices, inclusions, freebies }) => (
+                  {group.offers.map(({ name, prices, inclusions, freebies, treatmentHref }) => (
                     <li key={name} className="py-4">
-                      <h4 className="font-sans font-semibold">{name}</h4>
+                      <h4 className="font-sans font-semibold">
+                        {treatmentHref ? (
+                          <Link href={treatmentHref as Route} className="public-link">
+                            {name}
+                          </Link>
+                        ) : (
+                          name
+                        )}
+                      </h4>
                       <ul className="mt-2 flex flex-wrap gap-2">
                         {prices.map((price) => (
                           <li
