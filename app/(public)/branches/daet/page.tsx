@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DaetHolidayHoursNotice } from "@/components/public/daet-holiday-hours-notice";
 import Image from "next/image";
 import Link from "next/link";
 import { TrackedLink } from "@/components/public/tracked-link";
@@ -117,6 +118,7 @@ export default function DaetBranchPage() {
               <p className="mt-2 text-sm leading-6 text-[#62595C]">
                 {daet.schedule}. Closed Monday.
               </p>
+              <DaetHolidayHoursNotice className="mt-3" />
               <p className="mt-3 text-xs leading-6 text-[#71686B]">{daet.doctorSchedule}</p>
             </div>
             <div className="bg-[#FBF8F2] p-6">
