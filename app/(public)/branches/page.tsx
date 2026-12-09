@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DaetHolidayHoursNotice } from "@/components/public/daet-holiday-hours-notice";
 import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -83,6 +84,7 @@ export default function BranchesPage() {
                     {branch.lastClient && (
                       <p className="mt-2 pl-8 text-xs text-[#71686B]">{branch.lastClient}</p>
                     )}
+                    {branch.code === "daet" && <DaetHolidayHoursNotice className="mt-3" />}
                     <p className="mt-3 border-l border-[#B99559] pl-4 text-xs leading-6 text-[#62595C]">
                       {branch.doctorSchedule}
                     </p>

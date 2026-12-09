@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import { DaetHolidayHoursNotice } from "@/components/public/daet-holiday-hours-notice";
 import {
   CalendarDays,
   CheckCircle2,
@@ -247,6 +248,7 @@ export function AppointmentRequestForm({
               ))}
             </select>
           </label>
+          {branchCode === "daet" && <DaetHolidayHoursNotice />}
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="grid gap-2 text-xs font-bold uppercase tracking-[0.05em] text-[#3F1724]">
               Preferred date{" "}

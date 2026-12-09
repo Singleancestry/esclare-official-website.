@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DaetHolidayHoursNotice } from "@/components/public/daet-holiday-hours-notice";
 import { ExternalLink, Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { clinicBranches } from "@/lib/clinic/details";
 import { TrackedLink } from "@/components/public/tracked-link";
@@ -40,6 +41,7 @@ export default function ContactPage() {
                 {branch.schedule}
                 {branch.lastClient ? ` · ${branch.lastClient}` : ""}
               </p>
+              {branch.code === "daet" && <DaetHolidayHoursNotice className="mt-3" />}
               <div className="mt-7 grid gap-3">
                 <TrackedLink
                   href={`tel:${branch.phoneHref}`}
